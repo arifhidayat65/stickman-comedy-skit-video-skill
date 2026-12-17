@@ -1,0 +1,13 @@
+[package]
+name = "stickman"
+version = "2.0.0"
+edition = "2021"
+description = "YouTube-first skit contract validator and render launcher"
+
+[[bin]]
+name = "stickman"
+path = "rust/src/main.rs"
+
+[dependencies]
+serde_json = "1.0"
+jsonschema = { version = "0.40", default-features = false }

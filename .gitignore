@@ -1,0 +1,9 @@
+target/
+.venv/
+__pycache__/
+*.pyc
+.voice-cache/
+out/
+*.part
+*.tmp.wav
+.env

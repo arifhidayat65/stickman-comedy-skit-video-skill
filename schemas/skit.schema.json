@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stickman Comedy Skit V2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "scene": {
+      "enum": [
+        "jail",
+        "office",
+        "home",
+        "park",
+        "plain"
+      ]
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "hole"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "sign": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 45
+    },
+    "voice": {
+      "enum": [
+        "free",
+        "elevenlabs",
+        "openrouter",
+        "files",
+        "none"
+      ]
+    },
+    "handle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "endcard": {
+      "type": "boolean"
+    },
+    "end_shot": {
+      "enum": [
+        "wide",
+        "medium",
+        "close"
+      ]
+    },
+    "lead": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "tail": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 4
+    },
+    "caption_y": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.72
+    },
+    "duration_profile": {
+      "enum": [
+        "micro",
+        "standard",
+        "story",
+        "extended"
+      ]
+    },
+    "cover_at": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+    },
+    "cast": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 3,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/member"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/line"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "youtube": {
+      "$ref": "#/$defs/youtube"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "cast",
+    "lines"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "member": {
+      "type": "object",
+      "properties": {
+        "outfit": {
+          "enum": [
+            "prisoner",
+            "police",
+            "suit",
+            "casual",
+            "doctor",
+            "chef"
+          ]
+        },
+        "shirt": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+        },
+        "pants": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1080
+        },
+        "facing": {
+          "enum": [
+            -1,
+            1
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "face": {
+          "enum": [
+            "normal",
+            "happy",
+            "angry",
+            "shock",
+            "smug",
+            "sad",
+            "scared",
+            "think"
+          ]
+        },
+        "pose": {
+          "enum": [
+            "idle",
+            "point",
+            "shrug",
+            "up",
+            "hips",
+            "facepalm",
+            "think",
+            "wave"
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "free": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "elevenlabs": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "openrouter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "rate": {
+              "type": "string",
+              "pattern": "^[+-][0-9]{1,3}%$"
+            },
+            "pitch": {
+              "type": "string",
+              "pattern": "^[+-][0-9]{1,3}Hz$"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "cartoon": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.25
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.2
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "reaction": {
+      "oneOf": [
+        {
+          "enum": [
+            "normal",
+            "happy",
+            "angry",
+            "shock",
+            "smug",
+            "sad",
+            "scared",
+            "think"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "face": {
+              "enum": [
+                "normal",
+                "happy",
+                "angry",
+                "shock",
+                "smug",
+                "sad",
+                "scared",
+                "think"
+              ]
+            },
+            "pose": {
+              "enum": [
+                "idle",
+                "point",
+                "shrug",
+                "up",
+                "hips",
+                "facepalm",
+                "think",
+                "wave"
+              ]
+            },
+            "mark": {
+              "enum": [
+                "?",
+                "!",
+                "sweat",
+                "anger",
+                "sparkle"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "say": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "face": {
+          "enum": [
+            "normal",
+            "happy",
+            "angry",
+            "shock",
+            "smug",
+            "sad",
+            "scared",
+            "think"
+          ]
+        },
+        "pose": {
+          "enum": [
+            "idle",
+            "point",
+            "shrug",
+            "up",
+            "hips",
+            "facepalm",
+            "think",
+            "wave"
+          ]
+        },
+        "shot": {
+          "enum": [
+            "wide",
+            "medium",
+            "close"
+          ]
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "mark": {
+          "enum": [
+            "?",
+            "!",
+            "sweat",
+            "anger",
+            "sparkle"
+          ]
+        },
+        "react": {
+          "oneOf": [
+            {
+              "enum": [
+                "normal",
+                "happy",
+                "angry",
+                "shock",
+                "smug",
+                "sad",
+                "scared",
+                "think"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/reaction"
+              }
+            }
+          ]
+        },
+        "sfx": {
+          "oneOf": [
+            {
+              "enum": [
+                "pop",
+                "whoosh",
+                "boom",
+                "boing",
+                "ding",
+                "drum",
+                "tick"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "pop",
+                  "whoosh",
+                  "boom",
+                  "boing",
+                  "ding",
+                  "drum",
+                  "tick"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          ]
+        },
+        "after_sfx": {
+          "enum": [
+            "pop",
+            "whoosh",
+            "boom",
+            "boing",
+            "ding",
+            "drum",
+            "tick"
+          ]
+        },
+        "shake": {
+          "type": "boolean"
+        },
+        "flash": {
+          "type": "boolean"
+        },
+        "pause": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "who",
+        "say"
+      ],
+      "additionalProperties": false
+    },
+    "youtube": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "audience": {
+          "enum": [
+            "general",
+            "made_for_kids",
+            "review"
+          ]
+        },
+        "synthetic_content": {
+          "enum": [
+            "required",
+            "not_required",
+            "review"
+          ]
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[^\\s#]+$",
+            "maxLength": 60
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "playlist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "pinned_comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "language",
+        "audience",
+        "synthetic_content"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "enum": [
+            "font",
+            "music",
+            "voice",
+            "sound_effect",
+            "artwork",
+            "other"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "review"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "source",
+        "license",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "schema_version"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "title",
+          "duration_profile",
+          "youtube"
+        ],
+        "properties": {
+          "cast": {
+            "minProperties": 2
+          },
+          "lines": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}

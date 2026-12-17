@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "title": "Printer Promotion",
+  "duration_profile": "micro",
+  "scene": "office",
+  "voice": "none",
+  "endcard": false,
+  "end_shot": "wide",
+  "tail": 1.4,
+  "cast": {
+    "mia": {"outfit": "casual", "shirt": "#F3C44E", "voice": {"free": "en-US-JennyNeural"}},
+    "boss": {"outfit": "suit", "voice": {"free": "en-US-GuyNeural"}}
+  },
+  "lines": [
+    {"who": "boss", "say": "Why is the printer *crying?*", "face": "angry", "pose": "point", "shot": "wide", "sfx": "pop"},
+    {"who": "mia", "say": "I gave it your *workload.*", "face": "smug", "shot": "close", "react": "shock"},
+    {"who": "boss", "say": "Can it handle *meetings?*", "face": "think", "pose": "think", "shot": "medium"},
+    {"who": "mia", "say": "It already says *paper jam.*", "face": "happy", "pose": "shrug", "shot": "close", "sfx": "ding"},
+    {"who": "boss", "say": "Perfect. Give it a *promotion.*", "face": "shock", "pose": "up", "shot": "close", "react": {"mia": {"face": "shock", "mark": "!"}}, "after_sfx": "drum"}
+  ],
+  "youtube": {
+    "title": "The Printer Got Promoted #Shorts",
+    "description": "An office printer has its first performance review. Original fictional stickman comedy.",
+    "language": "en",
+    "hashtags": ["#Shorts", "#OfficeComedy", "#Stickman"],
+    "audience": "review",
+    "synthetic_content": "review",
+    "playlist": "Office Chaos"
+  }
+}

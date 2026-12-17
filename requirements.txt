@@ -1,0 +1,6 @@
+# Python 3.9+; ranges avoid unreviewed major-version changes.
+pillow>=10.1,<13
+numpy>=1.24,<3
+jsonschema>=4.18,<5
+edge-tts>=6,<8
+imageio-ffmpeg>=0.5,<1
